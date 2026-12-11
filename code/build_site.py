@@ -30,7 +30,7 @@ s2t = s2.copy(); s2t["Welch p vs Aspirin"] = ["%s (d=%.2f)" % (ptxt, audit["cohe
 page("index.html", "CellGemma DTP benchmark", f"""
 <div class="kicker">PRE-REGISTERED IN SILICO BENCHMARK &amp; REPURPOSING AUDIT · DECEMBER 11, 2026</div>
 <h1>{TITLE}</h1>
-<p class="byline">Mohamed Hossam Zahran · <a href="https://orcid.org/0009-0008-2561-8858">ORCID 0009-0008-2561-8858</a> · Permanent archive: Zenodo DOI 10.5281/zenodo.25075424 (v1.0.0) · Code: Apache-2.0 | Data &amp; report: CC BY 4.0</p>
+<p class="byline">Mohamed Hossam Zahran · <a href="https://orcid.org/0009-0008-2561-8858">ORCID 0009-0008-2561-8858</a> · Permanent archive: Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25075424">10.5281/zenodo.25075424</a> (v1.0.0) · Code: Apache-2.0 | Data &amp; report: CC BY 4.0</p>
 <div class="callout">
 <p>In a pre-registered 21-drug screen on A549 Tahoe control cells (<code>google/cellgemma-e4b</code>, 108 inference runs), CellGemma separated in-distribution controls across a 13.7-point gradient (Belinostat +4.60, Aspirin +0.39, Trametinib &minus;4.23), but failed out of distribution: it collapsed on TRUE_UNSEEN pan-HDAC inhibitor Vorinostat (+0.05 vs IN_TAHOE Belinostat +6.21) and produced a deep pro-hypoxic persister shift for the CNS drug Trazodone (&minus;5.14).</p>
 <p>Among 16 unseen compounds, only the anti-anginal FAO modulator <b>trimetazidine</b> (5.0 &micro;M) separated cleanly above inert controls (+3.24, 95% CI [2.78, 3.78], UPR &minus;1.68; Welch p = {ptxt}, Cohen's d = {audit['cohens_d']}, n=9 vs 9) and survived SMILES-only name-blinding (Compound_X: +4.18, 3/3, Top-100 Jaccard 0.563), indicating structure-driven inference rather than drug-name recall.</p>
