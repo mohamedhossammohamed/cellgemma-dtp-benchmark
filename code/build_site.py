@@ -1,0 +1,98 @@
+"""Regenerate docs/*.html from data/. Run from repo root."""
+import json, html
+from pathlib import Path
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+D, W = ROOT / "data", ROOT / "docs"
+audit = json.load(open(D / "trimetazidine_gene_audit.json"))
+s1, s2, ood = (pd.read_csv(D / f) for f in ["stage1_summary.csv", "stage2_summary.csv", "panel_ood_metadata.csv"])
+
+def table(df, cols=None):
+    df = df[cols] if cols else df
+    h = "".join(f"<th>{html.escape(str(c))}</th>" for c in df.columns)
+    rows = "".join("<tr>" + "".join(f"<td>{html.escape(str(v))}</td>" for v in r) + "</tr>" for r in df.itertuples(index=False))
+    return f'<div class="tw"><table><thead><tr>{h}</tr></thead><tbody>{rows}</tbody></table></div>'
+
+def page(fname, title, body):
+    tabs = [("index.html", "Overview"), ("methodology.html", "Methodology"), ("results.html", "Full Data &amp; Audit"), ("reproducibility.html", "Reproducibility")]
+    nav = "".join(f'<a href="{h}"{" class=on" if h == fname else ""}>{t}</a>' for h, t in tabs)
+    (W / fname).write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="In silico audit of google/cellgemma-e4b: OOD limits, SMILES name-blinding, trimetazidine profiling.">
+<link rel="stylesheet" href="style.css"></head><body><nav>{nav}</nav><main>{body}</main>
+<footer>Mohamed Hossam Zahran · Code Apache-2.0 · Data &amp; report CC BY 4.0 · <a href="https://github.com/mohamedhossammohamed/cellgemma-dtp-benchmark">GitHub</a></footer></body></html>""", encoding="utf-8")
+
+TITLE = "Auditing CellGemma (google/cellgemma-e4b) for Cancer Persister Pre-Sensitization: OOD Generalization Limits, SMILES Name-Blinding, and Trimetazidine Profiling"
+p = audit["welch_p"]; ptxt = f"{p:.1e}"
+s2t = s2.copy(); s2t["Welch p vs Aspirin"] = ["%s (d=%.2f)" % (ptxt, audit["cohens_d"]) if c == "Trimetazidine" else "" for c in s2t.Compound]
+
+# ---------- index
+page("index.html", "CellGemma DTP benchmark", f"""
+<div class="kicker">PRE-REGISTERED IN SILICO BENCHMARK &amp; REPURPOSING AUDIT · DECEMBER 11, 2026</div>
+<h1>{TITLE}</h1>
+<p class="byline">Mohamed Hossam Zahran · <a href="https://orcid.org/0009-0008-2561-8858">ORCID 0009-0008-2561-8858</a> · Permanent archive: Zenodo DOI 10.5281/zenodo.XXXXXXX (pending v1.0.0) · Code: Apache-2.0 | Data &amp; report: CC BY 4.0</p>
+<div class="callout">
+<p>In a pre-registered 21-drug screen on A549 Tahoe control cells (<code>google/cellgemma-e4b</code>, 108 inference runs), CellGemma separated in-distribution controls across a 13.7-point gradient (Belinostat +4.60, Aspirin +0.39, Trametinib &minus;4.23), but failed out of distribution: it collapsed on TRUE_UNSEEN pan-HDAC inhibitor Vorinostat (+0.05 vs IN_TAHOE Belinostat +6.21) and produced a deep pro-hypoxic persister shift for the CNS drug Trazodone (&minus;5.14).</p>
+<p>Among 16 unseen compounds, only the anti-anginal FAO modulator <b>trimetazidine</b> (5.0 &micro;M) separated cleanly above inert controls (+3.24, 95% CI [2.78, 3.78], UPR &minus;1.68; Welch p = {ptxt}, Cohen's d = {audit['cohens_d']}, n=9 vs 9) and survived SMILES-only name-blinding (Compound_X: +4.18, 3/3, Top-100 Jaccard 0.563), indicating structure-driven inference rather than drug-name recall.</p>
+<p>Gene-level and literature auditing tempers this lead: the score is carried by glycolysis/hypoxia genes (GAPDH, ALDOA, IGFBP3) plus immediate-early stress genes (FOS, JUN, IER3, ZFP36, BTG1, PNRC1) rather than broad OXPHOS collapse, and the 5 &micro;M screen sits well below the 50&ndash;100 &micro;M used in wet-lab NSCLC/DTP work, so this is a multi-log testable hypothesis.</p></div>
+<div class="cards">
+<div class="card"><b>13.7-pt</b><span>Control gradient (Niclosamide +9.43 to Trametinib &minus;4.23), Gate 1 PASS</span></div>
+<div class="card"><b>+6.21 vs +0.05</b><span>HDACi OOD cliff: IN_TAHOE Belinostat vs TRUE_UNSEEN Vorinostat</span></div>
+<div class="card"><b>0.563</b><span>Blindfold Jaccard: Compound_X trimetazidine +4.18, 3/3</span></div>
+<div class="card"><b>50&ndash;100 &micro;M</b><span>Wet-lab gap: 5 &micro;M screen vs ~0.3 &micro;M human Cmax and 50&ndash;100 &micro;M A549/DTP assays</span></div></div>
+<figure><img src="assets/fig1_stage2_forest.svg" alt="Stage 2 forest plot"><figcaption><b>Figure 1.</b> Stage 2 mean Delta vs inert-negative baseline with 95% bootstrap CIs (9 runs per compound, 3 for the blinded arm). Shaded band: Aspirin 95% CI. Dashed line: negative-control mean + 2 SD.</figcaption></figure>
+<h2>Stage 2 summary</h2>{table(s2t)}
+<div class="limits"><h3>Scope &amp; honest limitations</h3><ul>
+<li>Strictly in silico, single-cell A549 transcriptomics with a 2048-token output cap; mRNA shifts do not prove protein remodeling or cell death.</li>
+<li>Named trimetazidine cleared the pre-registered Neg + 2 SD per-run bar in 4/9 runs, below the pre-registered 7/9 bar (Aspirin SD 1.30), though 3/3 blinded runs cleared it and the 9-run CI does not overlap Aspirin.</li>
+<li>Trimetazidine Max_Tan = 0.2459 (below the pre-registered 0.30 chemical-neighborhood cutoff), is anti-ferroptotic in non-malignant tissue (caution against GPX4-inhibitor combinations), and needs a multi-log wet-lab ladder (0.5, 5, 25, 50, 100 &micro;M).</li></ul></div>""")
+
+# ---------- methodology
+page("methodology.html", "Methodology", f"""<h1>Methodology</h1>
+<h2>Pre-registered funnel</h2>
+<p><code>CALIBRATE</code> &rarr; 0-CU CPU audit &rarr; <code>CALIBRATE_V2</code> &rarr; <code>STAGE1</code> (56 runs) &rarr; Gate 1 &rarr; <code>STAGE2</code> (63 runs, 14 reused from Stage 1) + 3 <code>Compound_X</code> blindfold runs.</p>
+<ul><li>A549 control cells: <code>95_006_105-lib_1873</code>, <code>96_177_108-lib_1873</code>, <code>96_165_083-lib_1882</code>.</li>
+<li>Matched Tahoe doses: 5.0 &micro;M and 0.5 &micro;M.</li>
+<li>OOD tagging: RDKit <code>LargestFragmentChooser</code> desalting; IN_TAHOE if InChIKey-14 connectivity matches, desalted Max_Tan &ge; 0.95, or base name matches; otherwise TRUE_UNSEEN.</li>
+<li>Scoring: full deduplicated <code>raw_up</code>/<code>raw_down</code> lists tested against MSigDB Hallmark 2020 sets (Fisher exact, signed log10 p). Delta_vs_Neg is relative to the mean of Acetaminophen and Aspirin (5 &micro;M, Stage 1).</li>
+<li>Generation: NVIDIA L4, bfloat16, SDPA, dynamic KV cache, batch 4, 2048 new tokens, temperature 0.7, sampling on.</li></ul>
+<div class="callout"><h3>Lesson: commander vs foot-soldier, and ribosomal drift</h3>
+<p>13 of 22 bulk DTP marker genes stayed frozen at <code>mean_delta_global</code> despite 72&ndash;100% baseline expression, because the model never emitted them among its roughly 700 output genes. That forced a pivot from single-gene markers to broad Hallmark foot-soldier enrichment. Separately, Aspirin showed 10.7% ribosomal-gene output (17x Belinostat), which inflated MYC_V1; the fix was a <code>MYC_noRibo</code> set and normalization against inert negatives.</p></div>
+<h2>Provenance and AI-assisted workflow</h2>
+<p>Experimental design, OOD guardrails, pre-registered gates, and biological audit were human-directed. Language models were used as scouting and orchestration assistants. All primary predictions were generated directly by <code>google/cellgemma-e4b</code>.</p>""")
+
+# ---------- results
+def genes(h, k):
+    g = audit["genes"][h][k]; return ", ".join(g["named_ge6of9_and_blind_3of3"] + g["named_only"]) or "none"
+grows = "".join(f"<tr><td>{h}</td><td>{genes(h,'raw_down')}</td><td>{genes(h,'raw_up')}</td></tr>" for h in audit["genes"])
+page("results.html", "Full data and audit", f"""<h1>Full Data &amp; Audit</h1>
+<figure><img src="assets/fig2_stage1_quadrant.svg" alt="Stage 1 quadrant"><figcaption><b>Figure 2.</b> Stage 1: Delta_vs_Neg vs UPR across all 28 compound-dose pairs, colored by arm.</figcaption></figure>
+<h2>Stage 1 (28 compound-dose pairs)</h2>{table(s1)}
+<h2>OOD metadata (21 compounds)</h2>{table(ood, ["compound","arm","cid","doses","in_tahoe_exact","max_tanimoto_tahoe","nearest_tahoe_drug"])}
+<h2>Case studies</h2>
+<h3>1. Trimetazidine (TRUE_UNSEEN, 5.0 &micro;M)</h3>
+<p>Named runs (n={audit['n_named']}) vs Aspirin (n={audit['n_aspirin']}): Welch t = {audit['welch_t']}, p = {ptxt}, Cohen's d = {audit['cohens_d']}. Blinded (Compound_X): +4.18 vs +2.65 for the matched named seed-42 runs, Top-100 Jaccard 0.563. Consensus genes (named &ge;6/9; blinded runs shown in <code>trimetazidine_gene_audit.json</code>):</p>
+<div class="tw"><table><thead><tr><th>Hallmark</th><th>Down</th><th>Up</th></tr></thead><tbody>{grows}</tbody></table></div>
+<p>Glycolysis/hypoxia genes: GAPDH, ALDOA, IGFBP3. Immediate-early stress genes: FOS, JUN, IER3, ZFP36, BTG1, PNRC1. OXPHOS contributes almost nothing (UQCRB, COX6A1 down; MDH1 up).</p>
+<p>LINCS L1000 neighbors: MK-2206 (AKT), CYT387 (JAK1/2), NU-7441. Literature as supplied by the author (not re-verified here): Riganti et al., <i>Drug Resist Updat</i> 2026 (PMID 42556029); <i>J Adv Res</i> 2025 (PMID 40107354); Amoedo et al., <i>JCI</i> 2021 (PMID 33393495); epidemiology PMID 39490205 / 41430330; anti-ferroptotic caveat PMID 41540216.</p>
+<table><thead><tr><th>Context</th><th>Concentration</th></tr></thead><tbody><tr><td>Human plasma</td><td>0.20&ndash;0.62 &micro;M</td></tr><tr><td>This screen</td><td>5.0 &micro;M</td></tr><tr><td>Wet-lab NSCLC/DTP</td><td>50&ndash;100 &micro;M</td></tr></tbody></table>
+<h3>2. Belinostat (+6.21) vs Vorinostat (+0.05)</h3><p>Belinostat is IN_TAHOE; Vorinostat is TRUE_UNSEEN (Max_Tan 0.2745, nearest neighbor Belinostat). Two pan-HDAC inhibitors expected to behave alike in A549 diverge sharply, which marks an OOD generalization cliff.</p>
+<h3>3. Trazodone (&minus;5.14, Hypoxia +10.56)</h3><p>TRUE_UNSEEN CNS drug; the model predicts a strong hypoxia-program increase, opposite to the DTP-arrest direction, consistent with an OOD chemical-embedding artifact.</p>
+<h3>4. Niclosamide dose flip and Doxycycline</h3><p>Niclosamide is +10.16 at 5.0 &micro;M (UPR 8.09) but &minus;3.60 at 0.5 &micro;M (E2F survivor artifact). Doxycycline scores +3.01 with low UPR, consistent with mitoribosome-targeting biology (Vendramin et al., PMC8424468, as supplied).</p>""")
+
+# ---------- reproducibility
+files = sorted(p.name for p in (D).glob("*") if p.is_file()); code = sorted(p.name for p in (ROOT / "code").glob("*.py"))
+li = lambda base, fs: "".join(f'<li><a href="../{base}/{f}">{base}/{f}</a></li>' for f in fs)
+page("reproducibility.html", "Reproducibility", f"""<h1>Reproducibility</h1>
+<h2>Compute ledger</h2><ul><li>NVIDIA L4, 17.07 GB peak VRAM (calibration run)</li><li>batch_size=4, MAX_NEW_TOKENS=2048, temperature=0.7, do_sample=True</li><li>Total compute: about 4.6 CU</li></ul>
+<h2>Data</h2><ul>{li('data', files)}</ul><h2>Code</h2><ul>{li('code', code)}</ul>
+<h2>Cite</h2><pre>@software{{zahran2026cellgemma,
+  author  = {{Zahran, Mohamed Hossam}},
+  title   = {{{TITLE}}},
+  year    = {{2026}},
+  version = {{1.0.0}},
+  orcid   = {{0009-0008-2561-8858}},
+  doi     = {{10.5281/zenodo.XXXXXXX}},
+  url     = {{https://github.com/mohamedhossammohamed/cellgemma-dtp-benchmark}}
+}}</pre>""")
+print("built")

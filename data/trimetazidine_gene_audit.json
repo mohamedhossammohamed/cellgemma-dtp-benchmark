@@ -1,0 +1,118 @@
+{
+ "welch_t": 5.502,
+ "welch_p": 8.313409809174932e-05,
+ "cohens_d": 2.594,
+ "n_named": 9,
+ "n_blind": 3,
+ "n_aspirin": 9,
+ "named_mean": 3.238,
+ "aspirin_mean": 0.389,
+ "neg_baseline_raw": -0.191,
+ "neg_sd_raw": 1.497,
+ "genes": {
+  "Hypoxia": {
+   "raw_down": {
+    "named_ge6of9_and_blind_3of3": [
+     "ALDOA",
+     "BTG1",
+     "FOS",
+     "GAPDH",
+     "HSPA5",
+     "IER3",
+     "IGFBP3",
+     "JUN",
+     "MIF",
+     "PNRC1",
+     "ZFP36"
+    ],
+    "named_only": [],
+    "glycolysis_hypoxia": [
+     "ALDOA",
+     "GAPDH",
+     "IGFBP3"
+    ],
+    "immediate_early_stress": [
+     "BTG1",
+     "FOS",
+     "IER3",
+     "JUN",
+     "PNRC1",
+     "ZFP36"
+    ]
+   },
+   "raw_up": {
+    "named_ge6of9_and_blind_3of3": [
+     "KLF7",
+     "MYH9"
+    ],
+    "named_only": [
+     "ANKZF1"
+    ],
+    "glycolysis_hypoxia": [],
+    "immediate_early_stress": []
+   }
+  },
+  "Fatty Acid Metabolism": {
+   "raw_down": {
+    "named_ge6of9_and_blind_3of3": [
+     "ALDOA",
+     "LGALS1",
+     "MIF",
+     "S100A10"
+    ],
+    "named_only": [],
+    "glycolysis_hypoxia": [
+     "ALDOA"
+    ],
+    "immediate_early_stress": []
+   },
+   "raw_up": {
+    "named_ge6of9_and_blind_3of3": [
+     "ALAD",
+     "MDH1"
+    ],
+    "named_only": [],
+    "glycolysis_hypoxia": [],
+    "immediate_early_stress": []
+   }
+  },
+  "ROS": {
+   "raw_down": {
+    "named_ge6of9_and_blind_3of3": [
+     "FTL",
+     "JUNB",
+     "TXN"
+    ],
+    "named_only": [],
+    "glycolysis_hypoxia": [],
+    "immediate_early_stress": []
+   },
+   "raw_up": {
+    "named_ge6of9_and_blind_3of3": [],
+    "named_only": [],
+    "glycolysis_hypoxia": [],
+    "immediate_early_stress": []
+   }
+  },
+  "OXPHOS": {
+   "raw_down": {
+    "named_ge6of9_and_blind_3of3": [
+     "UQCRB"
+    ],
+    "named_only": [
+     "COX6A1"
+    ],
+    "glycolysis_hypoxia": [],
+    "immediate_early_stress": []
+   },
+   "raw_up": {
+    "named_ge6of9_and_blind_3of3": [
+     "MDH1"
+    ],
+    "named_only": [],
+    "glycolysis_hypoxia": [],
+    "immediate_early_stress": []
+   }
+  }
+ }
+}

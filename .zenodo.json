@@ -1,0 +1,8 @@
+{
+  "title": "Auditing CellGemma (google/cellgemma-e4b) for Cross-Field Cancer Persister Pre-Sensitization: OOD Generalization Limits, SMILES Name-Blinding, and Trimetazidine Profiling",
+  "upload_type": "dataset",
+  "description": "Pre-registered in silico drug-repurposing screen (21 compounds, 28 compound-dose pairs, 108 total CellGemma inference runs on A549 Tahoe control cells) and empirical out-of-distribution (OOD) benchmark of Google DeepMind's google/cellgemma-e4b. Documents the single-cell commander-vs-foot-soldier dilution trap, Belinostat (IN_TAHOE) vs. Vorinostat (TRUE_UNSEEN) HDACi generalization collapse, Trazodone OOD hypoxia hallucination, SMILES-only name-blinding on Trimetazidine (Compound_X), and gene-level/pharmacokinetic concordance auditing. Code: Apache-2.0; report, figures, and raw JSONL checkpoints: CC-BY-4.0.",
+  "creators": [{"name": "Zahran, Mohamed Hossam", "orcid": "https://orcid.org/0009-0008-2561-8858"}],
+  "license": "cc-by-4.0",
+  "keywords": ["CellGemma", "Virtual Cell", "OOD Generalization", "Drug-Tolerant Persisters", "Trimetazidine", "Perturbation Biology"]
+}

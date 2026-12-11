@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology</title><meta name="description" content="In silico audit of google/cellgemma-e4b: OOD limits, SMILES name-blinding, trimetazidine profiling.">
+<link rel="stylesheet" href="style.css"></head><body><nav><a href="index.html">Overview</a><a href="methodology.html" class=on>Methodology</a><a href="results.html">Full Data &amp; Audit</a><a href="reproducibility.html">Reproducibility</a></nav><main><h1>Methodology</h1>
+<h2>Pre-registered funnel</h2>
+<p><code>CALIBRATE</code> &rarr; 0-CU CPU audit &rarr; <code>CALIBRATE_V2</code> &rarr; <code>STAGE1</code> (56 runs) &rarr; Gate 1 &rarr; <code>STAGE2</code> (63 runs, 14 reused from Stage 1) + 3 <code>Compound_X</code> blindfold runs.</p>
+<ul><li>A549 control cells: <code>95_006_105-lib_1873</code>, <code>96_177_108-lib_1873</code>, <code>96_165_083-lib_1882</code>.</li>
+<li>Matched Tahoe doses: 5.0 &micro;M and 0.5 &micro;M.</li>
+<li>OOD tagging: RDKit <code>LargestFragmentChooser</code> desalting; IN_TAHOE if InChIKey-14 connectivity matches, desalted Max_Tan &ge; 0.95, or base name matches; otherwise TRUE_UNSEEN.</li>
+<li>Scoring: full deduplicated <code>raw_up</code>/<code>raw_down</code> lists tested against MSigDB Hallmark 2020 sets (Fisher exact, signed log10 p). Delta_vs_Neg is relative to the mean of Acetaminophen and Aspirin (5 &micro;M, Stage 1).</li>
+<li>Generation: NVIDIA L4, bfloat16, SDPA, dynamic KV cache, batch 4, 2048 new tokens, temperature 0.7, sampling on.</li></ul>
+<div class="callout"><h3>Lesson: commander vs foot-soldier, and ribosomal drift</h3>
+<p>13 of 22 bulk DTP marker genes stayed frozen at <code>mean_delta_global</code> despite 72&ndash;100% baseline expression, because the model never emitted them among its roughly 700 output genes. That forced a pivot from single-gene markers to broad Hallmark foot-soldier enrichment. Separately, Aspirin showed 10.7% ribosomal-gene output (17x Belinostat), which inflated MYC_V1; the fix was a <code>MYC_noRibo</code> set and normalization against inert negatives.</p></div>
+<h2>Provenance and AI-assisted workflow</h2>
+<p>Experimental design, OOD guardrails, pre-registered gates, and biological audit were human-directed. Language models were used as scouting and orchestration assistants. All primary predictions were generated directly by <code>google/cellgemma-e4b</code>.</p></main>
+<footer>Mohamed Hossam Zahran · Code Apache-2.0 · Data &amp; report CC BY 4.0 · <a href="https://github.com/mohamedhossammohamed/cellgemma-dtp-benchmark">GitHub</a></footer></body></html>

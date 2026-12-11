@@ -1,0 +1,22 @@
+compound,arm,cid,doses,desalted_smiles,inchikey14,in_tahoe_exact,max_tanimoto_tahoe,nearest_tahoe_drug
+Atovaquone,Cross-Field,74989,[5.0],O=C1C(=O)c2ccccc2C(O)=C1C1CCC(c2ccc(Cl)cc2)CC1,BSJMWHQBCZFXBR,TRUE_UNSEEN,0.2444,Menadione
+Tafenoquine,Cross-Field,115358,[5.0],COc1cc(C)c2c(Oc3cccc(C(F)(F)F)c3)c(OC)cc(NC(C)CCCN)c2n1,LBHLFPGPEGDCJG,TRUE_UNSEEN,0.2651,Cinacalcet
+Niclosamide,Cross-Field,4477,"[5.0, 0.5]",O=C(Nc1ccc([N+](=O)[O-])cc1Cl)c1cc(Cl)ccc1O,RJMUSRYZPJIFPJ,IN_TAHOE,1.0,Niclosamide (olamine)
+Pyrimethamine,Cross-Field,4993,[5.0],CCc1nc(N)nc(N)c1-c1ccc(Cl)cc1,WKSAUQYGYAYLPV,TRUE_UNSEEN,0.3043,PF-06260933
+Doxycycline,Cross-Field,54671203,[5.0],C[C@H]1c2cccc(O)c2C(O)=C2C(=O)[C@]3(O)C(O)=C(C(N)=O)C(=O)[C@@H](N(C)C)[C@@H]3[C@@H](O)[C@@H]21,SGKRLCUYIXIAHR,IN_TAHOE,1.0,Doxycycline (monohydrate)
+Linezolid,Cross-Field,441401,[5.0],CC(=O)NC[C@H]1CN(c2ccc(N3CCOCC3)c(F)c2)C(=O)O1,TYZROVQLWOKYKF,TRUE_UNSEEN,0.2817,LJI308
+Ciclopirox,Cross-Field,2749,[5.0],Cc1cc(C2CCCCC2)n(O)c(=O)c1,SCKYRAXSEDYPSA,IN_TAHOE,1.0,Ciclopirox
+Disulfiram,Cross-Field,3117,[5.0],CCN(CC)C(=S)SSC(=S)N(CC)CC,AUZONCFQVSMFAP,TRUE_UNSEEN,0.175,Procainamide (hydrochloride)
+Trazodone,Cross-Field,5533,[5.0],O=c1n(CCCN2CCN(c3cccc(Cl)c3)CC2)nc2ccccn12,PHLBKPHSAVXXEF,TRUE_UNSEEN,0.2239,Minodronic acid
+Trimetazidine,Cross-Field,21109,[5.0],COc1ccc(CN2CCNCC2)c(OC)c1OC,UHWVSEOVJBQKBE,TRUE_UNSEEN,0.2459,Isocorydine
+Fluvastatin,Cross-Field,446155,[5.0],CC(C)n1c(/C=C/[C@@H](O)C[C@@H](O)CC(=O)O)c(-c2ccc(F)cc2)c2ccccc21,FJLGEFLZQAZZCD,TRUE_UNSEEN,0.4595,Pitavastatin (Calcium)
+Sertraline,Cross-Field,68617,[5.0],CN[C@H]1CC[C@@H](c2ccc(Cl)c(Cl)c2)c2ccccc21,VGKDLMBJGBXTGI,TRUE_UNSEEN,0.2059,Dapagliflozin
+RSL3,Positive Control,1750826,"[5.0, 0.5]",COC(=O)c1ccc([C@H]2c3[nH]c4ccccc4c3C[C@H](C(=O)OC)N2C(=O)CCl)cc1,TXJZRSRTYPUYRW,TRUE_UNSEEN,0.3253,Tadalafil
+Vorinostat,Positive Control,5311,"[5.0, 0.5]",O=C(CCCCCCC(=O)Nc1ccccc1)NO,WAEXFXRVDQXREF,TRUE_UNSEEN,0.2745,Belinostat
+(+)-JQ1,Positive Control,46907787,"[5.0, 0.5]",Cc1sc2c(c1C)C(c1ccc(Cl)cc1)=N[C@@H](CC(=O)OC(C)(C)C)c1nnc(C)n1-2,DNVXATUJJDPFDM,IN_TAHOE,0.2184,Rimonabant
+Etomoxir,Positive Control,9840324,[5.0],CCOC(=O)[C@@]1(CCCCCCOc2ccc(Cl)cc2)CO1,DZLOHEOHWICNIL,TRUE_UNSEEN,0.3,Pentamidine (isethionate)
+Belinostat,Positive Control,6918638,"[5.0, 0.5]",O=C(/C=C/c1cccc(S(=O)(=O)Nc2ccccc2)c1)NO,NCNRHFGMJRPRSK,IN_TAHOE,1.0,Belinostat
+Acetaminophen,Negative Control,1983,[5.0],CC(=O)Nc1ccc(O)cc1,RZVAJINKPMORJF,TRUE_UNSEEN,0.2632,Acetazolamide
+Aspirin,Negative Control,2244,[5.0],CC(=O)Oc1ccccc1C(=O)O,BSYNRYMUTXBXSQ,IN_TAHOE,1.0,Aspirin
+Osimertinib,Directional Control,71496458,"[5.0, 0.5]",C=CC(=O)Nc1cc(Nc2nccc(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C,DUYJMQONPNNFPI,IN_TAHOE,1.0,Osimertinib (mesylate)
+Trametinib,Directional Control,11707110,"[5.0, 0.5]",CC(=O)Nc1cccc(-n2c(=O)n(C3CC3)c(=O)c3c(Nc4ccc(I)cc4F)n(C)c(=O)c(C)c32)c1,LIRYPHYGHXZJBZ,IN_TAHOE,1.0,Trametinib
