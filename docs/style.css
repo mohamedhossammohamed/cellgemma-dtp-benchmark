@@ -23,11 +23,18 @@ nav .brand{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
 @media print{
 @page{size:A4;margin:16mm 15mm}
 nav,.no-print{display:none !important}
-body{background:#fff;color:#000;font-size:10.5pt}main{max-width:none;padding:0}
-figure,table,.callout,.metric-grid,.card,.limits,.fn>div{break-inside:avoid;page-break-inside:avoid}
+body{background:#fff;color:#000;font-size:10pt}main{max-width:none;padding:0}
+.cards,.metric-grid{grid-template-columns:repeat(4,1fr);gap:6pt;margin:10pt 0}
+.card{padding:6pt}.card b{font-size:12pt}.card span{font-size:7.5pt}
+figure,.callout,.card,.limits{break-inside:avoid;page-break-inside:avoid}
 h1,h2,h3{break-after:avoid;page-break-after:avoid}
-table{font-size:7.5pt;width:100%;table-layout:auto}
+h2+p{break-after:avoid;page-break-after:avoid}
+table{font-size:7pt;width:100%;table-layout:auto}
+th,td{white-space:nowrap;padding:3pt 4pt}
+td.wrap,th.wrap{white-space:normal;overflow-wrap:break-word;word-break:normal}
+.tw{overflow:visible}
+.wide-table table{font-size:5.8pt}
 .print-section-break{page-break-before:always;break-before:page}
+pre,code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 footer{display:none}
-.tw{overflow:visible}th,td{padding:.2rem .25rem;word-break:break-word}
 }
