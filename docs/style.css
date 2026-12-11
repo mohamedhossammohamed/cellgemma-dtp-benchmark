@@ -26,15 +26,17 @@ nav,.no-print{display:none !important}
 body{background:#fff;color:#000;font-size:10pt}main{max-width:none;padding:0}
 .cards,.metric-grid{grid-template-columns:repeat(4,1fr);gap:6pt;margin:10pt 0}
 .card{padding:6pt}.card b{font-size:12pt}.card span{font-size:7.5pt}
-figure,.callout,.card,.limits{break-inside:avoid;page-break-inside:avoid}
+figure,.card,.limits{break-inside:avoid;page-break-inside:avoid}
+figure{margin:8pt 0}
+figure img{max-height:108mm;width:auto;display:block;margin:0 auto}
 h1,h2,h3{break-after:avoid;page-break-after:avoid}
-h2+p{break-after:avoid;page-break-after:avoid}
+p,li{orphans:2;widows:2}
+article,section{break-inside:auto}
 table{font-size:7pt;width:100%;table-layout:auto}
 th,td{white-space:nowrap;padding:3pt 4pt}
 td.wrap,th.wrap{white-space:normal;overflow-wrap:break-word;word-break:normal}
 .tw{overflow:visible}
 .wide-table table{font-size:5.8pt}
-.print-section-break{page-break-before:always;break-before:page}
 pre,code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 footer{display:none}
 }

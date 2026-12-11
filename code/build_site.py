@@ -161,6 +161,6 @@ page("reproducibility.html", "Reproducibility", f"""<h1>Reproducibility</h1>
 print("built")
 
 if __import__("os").environ.get("BUILD_PRINT"):
-    secs = "".join(f'<section class="{"print-section-break" if i else ""}">{BODIES[f]}</section>' for i, f in enumerate(["index.html", "methodology.html", "results.html", "reproducibility.html"]))
+    secs = "".join(f"<section>{BODIES[f]}</section>" for f in ["index.html", "methodology.html", "results.html", "reproducibility.html"])
     (W / "print.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{TITLE_FULL}</title><link rel="stylesheet" href="style.css"></head><body><main>
 <p class="byline">Mohamed Hossam Zahran · ORCID 0009-0008-2561-8858 · DOI 10.5281/zenodo.25075424 · https://mohamedhossammohamed.github.io/cellgemma-dtp-benchmark/</p>{secs}</main></body></html>""", encoding="utf-8")
