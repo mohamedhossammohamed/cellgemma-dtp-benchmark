@@ -119,9 +119,9 @@ for arm, g in s1.groupby("Arm"):
     ax.scatter(g["UPR"], g["Delta_vs_Neg"], c=armc.get(arm, "k"), label=arm, s=42, edgecolor="white", lw=0.6, zorder=3)
 def pt(c, dose): r = s1[(s1.Compound == c) & (s1.Dose_uM == dose)].iloc[0]; return r["UPR"], r["Delta_vs_Neg"], r["Delta_vs_Neg"]
 calls = [("Belinostat", 5.0, "Belinostat +6.21\n(IN_TAHOE)", (-5.5, 7.8)), ("Vorinostat", 5.0, "Vorinostat +0.05\n(TRUE_UNSEEN)", (8.2, 2.5)),
-         ("Trazodone", 5.0, "Trazodone -5.14", (4.0, -7.2)), ("Niclosamide", 0.5, "Niclosamide 0.5 uM", (-2.5, -3.2)),
-         ("Niclosamide", 5.0, "Niclosamide 5.0 uM", (4.5, 11.3)), ("Doxycycline", 5.0, "Doxycycline +3.01", (-5.0, 5.2)),
-         ("Trimetazidine", 5.0, "Trimetazidine +2.67", (-6.5, 0.8))]
+         ("Trazodone", 5.0, "Trazodone -5.14", (4.0, -7.2)), ("Niclosamide", 0.5, "Niclosamide 0.5 \u00b5M", (6.3, -2.1)),
+         ("Niclosamide", 5.0, "Niclosamide 5.0 \u00b5M", (4.5, 11.3)), ("Doxycycline", 5.0, "Doxycycline +3.01", (-5.0, 5.2)),
+         ("Trimetazidine", 5.0, "Trimetazidine +2.67", (-5.7, 1.0))]
 for c, dose, txt, xy in calls:
     x, y, _ = pt(c, dose)
     ax.annotate(txt, (x, y), xytext=xy, fontsize=8, arrowprops=dict(arrowstyle="->", color="#333", lw=0.8), zorder=4)
