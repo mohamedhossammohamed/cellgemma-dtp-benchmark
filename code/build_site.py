@@ -14,11 +14,52 @@ def table(df, cols=None):
     rows = "".join("<tr>" + "".join(f"<td>{html.escape(str(v))}</td>" for v in r) + "</tr>" for r in df.itertuples(index=False))
     return f'<div class="tw"><table><thead><tr>{h}</tr></thead><tbody>{rows}</tbody></table></div>'
 
+TITLE_FULL = "Auditing CellGemma (google/cellgemma-e4b) for Cross-Field Cancer Persister Pre-Sensitization: OOD Generalization Limits, SMILES Name-Blinding, and Trimetazidine Profiling"
+
 def page(fname, title, body):
     tabs = [("index.html", "Overview"), ("methodology.html", "Methodology"), ("results.html", "Full Data &amp; Audit"), ("reproducibility.html", "Reproducibility")]
     nav = "".join(f'<a href="{h}"{" class=on" if h == fname else ""}>{t}</a>' for h, t in tabs)
+    base = "https://mohamedhossammohamed.github.io/cellgemma-dtp-benchmark/"
+    img = base + "assets/og-preview.png"
+    url = base if fname == "index.html" else base + fname
+    pg = {"index.html": ("Auditing CellGemma (E4B) on Cancer Persister Pre-Sensitization", "108 controlled A549 runs: Belinostat vs. Vorinostat OOD cliff, SMILES-only name-blinding on trimetazidine (0.563 Jaccard), PK/gene-level audit & open JSONL data."),
+          "methodology.html": ("Methodology: CellGemma DTP Benchmark", "Pre-registered two-stage funnel, A549 control cells, salt-stripped OOD tagging, Hallmark pathway scoring, and generation settings for the CellGemma (E4B) audit."),
+          "results.html": ("Full Data & Audit: CellGemma DTP Benchmark", "All 28 Stage 1 compound-dose pairs, 21-compound OOD table, and four audited case studies including trimetazidine gene-level consensus."),
+          "reproducibility.html": ("Reproducibility: CellGemma DTP Benchmark", "Compute ledger, downloadable CSV and JSONL checkpoints, scripts, and BibTeX for the CellGemma (E4B) audit. DOI 10.5281/zenodo.25075424.")}[fname]
+    desc = "Pre-registered in silico audit of CellGemma (google/cellgemma-e4b) across 108 A549 runs: paired HDACi OOD cliff (+6.21 vs +0.05), SMILES-only name-blinding on trimetazidine (+4.18, 0.563 Jaccard), and open JSONL checkpoints."
+    alt = "CellGemma E4B cancer persister pre-sensitization audit showing Stage 2 multi-seed forest plot with Niclosamide, Belinostat, blindfolded and named Trimetazidine, Aspirin, and Trametinib, plus DOI 10.5281/zenodo.25075424."
+    q = lambda t: html.escape(t, quote=True)
+    meta = f"""<link rel="canonical" href="{url}">
+<meta name="description" content="{q(desc)}">
+<meta name="author" content="Mohamed Hossam Zahran">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CellGemma DTP Benchmark">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{q(pg[0])}">
+<meta property="og:description" content="{q(pg[1])}">
+<meta property="og:image" content="{img}">
+<meta property="og:image:secure_url" content="{img}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{q(alt)}">
+<meta property="article:published_time" content="2026-12-11T00:00:00Z">
+<meta property="article:author" content="https://orcid.org/0009-0008-2561-8858">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{q(pg[0])}">
+<meta name="twitter:description" content="{q(pg[1])}">
+<meta name="twitter:image" content="{img}">
+<meta name="twitter:image:alt" content="{q(alt)}">
+<meta name="citation_title" content="{q(TITLE_FULL)}">
+<meta name="citation_author" content="Zahran, Mohamed Hossam">
+<meta name="citation_author_orcid" content="0009-0008-2561-8858">
+<meta name="citation_publication_date" content="2026/12/11">
+<meta name="citation_doi" content="10.5281/zenodo.25075424">
+<meta name="citation_public_url" content="{base}">"""
     (W / fname).write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="In silico audit of google/cellgemma-e4b: OOD limits, SMILES name-blinding, trimetazidine profiling.">
+{meta}
+<title>{title}</title>
 <link rel="stylesheet" href="style.css"></head><body><nav>{nav}</nav><main>{body}</main>
 <footer>Mohamed Hossam Zahran · Code Apache-2.0 · Data &amp; report CC BY 4.0 · <a href="https://github.com/mohamedhossammohamed/cellgemma-dtp-benchmark">GitHub</a></footer></body></html>""", encoding="utf-8")
 
