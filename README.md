@@ -4,7 +4,7 @@ In silico audit of `google/cellgemma-e4b` for cross-field cancer persister pre-s
 
 - Site: https://mohamedhossammohamed.github.io/cellgemma-dtp-benchmark/
 - Author: Mohamed Hossam Zahran, ORCID [0009-0008-2561-8858](https://orcid.org/0009-0008-2561-8858)
-- Archive: Zenodo DOI 10.5281/zenodo.XXXXXXX (pending v1.0.0)
+- Archive: Zenodo DOI 10.5281/zenodo.25075424 (v1.0.0)
 - Code: Apache-2.0 (`LICENSE`). Data, figures, report: CC BY 4.0 (`DATA_LICENSE`).
 
 ## Layout

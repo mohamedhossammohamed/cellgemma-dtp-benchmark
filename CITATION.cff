@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, dataset, or benchmark analysis, please cite it using the metadata below."
 type: software
 title: "Auditing CellGemma (google/cellgemma-e4b) for Cross-Field Cancer Persister Pre-Sensitization: OOD Generalization Limits, SMILES Name-Blinding, and Trimetazidine Profiling"
+doi: 10.5281/zenodo.25075424
 version: 1.0.0
 date-released: 2026-12-11
 authors:
