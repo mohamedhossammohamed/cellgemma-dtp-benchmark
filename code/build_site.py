@@ -16,9 +16,12 @@ def table(df, cols=None):
 
 TITLE_FULL = "Auditing CellGemma (google/cellgemma-e4b) for Cross-Field Cancer Persister Pre-Sensitization: OOD Generalization Limits, SMILES Name-Blinding, and Trimetazidine Profiling"
 
+BODIES = {}
+
 def page(fname, title, body):
+    BODIES[fname] = body
     tabs = [("index.html", "Overview"), ("methodology.html", "Methodology"), ("results.html", "Full Data &amp; Audit"), ("reproducibility.html", "Reproducibility")]
-    nav = "".join(f'<a href="{h}"{" class=on" if h == fname else ""}>{t}</a>' for h, t in tabs)
+    nav = '<a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="22" height="22" style="vertical-align:middle;margin-right:8px;border-radius:5px;">CellGemma DTP</a>' + "".join(f'<a href="{h}"{" class=on" if h == fname else ""}>{t}</a>' for h, t in tabs) + '<a href="assets/Zahran_2026_CellGemma_DTP_Benchmark.pdf" download class="pdf no-print">Download PDF</a>'
     base = "https://mohamedhossammohamed.github.io/cellgemma-dtp-benchmark/"
     img = base + "assets/og-preview.png"
     url = base if fname == "index.html" else base + fname
@@ -32,6 +35,9 @@ def page(fname, title, body):
     meta = f"""<link rel="canonical" href="{url}">
 <meta name="description" content="{q(desc)}">
 <meta name="author" content="Mohamed Hossam Zahran">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#1B2A4A">
+<meta name="citation_pdf_url" content="{base}assets/Zahran_2026_CellGemma_DTP_Benchmark.pdf">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="CellGemma DTP Benchmark">
 <meta property="og:locale" content="en_US">
@@ -71,7 +77,7 @@ s2t = s2.copy(); s2t["Welch p vs Aspirin"] = ["%s (d=%.2f)" % (ptxt, audit["cohe
 page("index.html", "CellGemma DTP benchmark", f"""
 <div class="kicker">PRE-REGISTERED IN SILICO BENCHMARK &amp; REPURPOSING AUDIT · DECEMBER 11, 2026</div>
 <h1>{TITLE}</h1>
-<p class="byline">Mohamed Hossam Zahran · <a href="https://orcid.org/0009-0008-2561-8858">ORCID 0009-0008-2561-8858</a> · Permanent archive: Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25075424">10.5281/zenodo.25075424</a> (v1.0.0) · Code: Apache-2.0 | Data &amp; report: CC BY 4.0</p>
+<p class="byline">Mohamed Hossam Zahran · <a href="https://orcid.org/0009-0008-2561-8858">ORCID 0009-0008-2561-8858</a> · Permanent archive: Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25075424">10.5281/zenodo.25075424</a> (v1.0.0) · <a href="assets/Zahran_2026_CellGemma_DTP_Benchmark.pdf" download class="no-print">Download PDF</a> · Code: Apache-2.0 | Data &amp; report: CC BY 4.0</p>
 <div class="callout">
 <p>In a pre-registered 21-drug screen on A549 Tahoe control cells (<code>google/cellgemma-e4b</code>, 108 inference runs), CellGemma separated in-distribution controls across a 13.7-point gradient (Belinostat +4.60, Aspirin +0.39, Trametinib &minus;4.23), but failed out of distribution: it collapsed on TRUE_UNSEEN pan-HDAC inhibitor Vorinostat (+0.05 vs IN_TAHOE Belinostat +6.21) and produced a deep pro-hypoxic persister shift for the CNS drug Trazodone (&minus;5.14).</p>
 <p>Among 16 unseen compounds, only the anti-anginal FAO modulator <b>trimetazidine</b> (5.0 &micro;M) separated cleanly above inert controls (+3.24, 95% CI [2.78, 3.78], UPR &minus;1.68; Welch p = {ptxt}, Cohen's d = {audit['cohens_d']}, n=9 vs 9) and survived SMILES-only name-blinding (Compound_X: +4.18, 3/3, Top-100 Jaccard 0.563), indicating structure-driven inference rather than drug-name recall.</p>
@@ -146,3 +152,8 @@ page("reproducibility.html", "Reproducibility", f"""<h1>Reproducibility</h1>
   url     = {{https://github.com/mohamedhossammohamed/cellgemma-dtp-benchmark}}
 }}</pre>""")
 print("built")
+
+if __import__("os").environ.get("BUILD_PRINT"):
+    secs = "".join(f'<section class="{"print-section-break" if i else ""}">{BODIES[f]}</section>' for i, f in enumerate(["index.html", "methodology.html", "results.html", "reproducibility.html"]))
+    (W / "print.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{TITLE_FULL}</title><link rel="stylesheet" href="style.css"></head><body><main>
+<p class="byline">Mohamed Hossam Zahran · ORCID 0009-0008-2561-8858 · DOI 10.5281/zenodo.25075424 · https://mohamedhossammohamed.github.io/cellgemma-dtp-benchmark/</p>{secs}</main></body></html>""", encoding="utf-8")

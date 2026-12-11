@@ -18,3 +18,16 @@ footer{border-top:1px solid var(--line);padding:1.5rem;text-align:center;font-si
 @media(max-width:600px){h1{font-size:1.5rem}}
 .fn{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0}
 .fn>div{border:1px solid var(--line);padding:.2rem 1.1rem;background:#fff}.fn h3{font-size:1.05rem}.fn li{margin:.5rem 0;font-size:.93rem}
+.pdf{margin-left:auto;font-size:.8rem;border:1px solid var(--teal);padding:.15rem .6rem;border-radius:3px;text-decoration:none;color:var(--teal)}
+nav .brand{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+@media print{
+@page{size:A4;margin:16mm 15mm}
+nav,.no-print{display:none !important}
+body{background:#fff;color:#000;font-size:10.5pt}main{max-width:none;padding:0}
+figure,table,.callout,.metric-grid,.card,.limits,.fn>div{break-inside:avoid;page-break-inside:avoid}
+h1,h2,h3{break-after:avoid;page-break-after:avoid}
+table{font-size:7.5pt;width:100%;table-layout:auto}
+.print-section-break{page-break-before:always;break-before:page}
+footer{display:none}
+.tw{overflow:visible}th,td{padding:.2rem .25rem;word-break:break-word}
+}

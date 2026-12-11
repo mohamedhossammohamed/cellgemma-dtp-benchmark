@@ -2,6 +2,9 @@
 <link rel="canonical" href="https://mohamedhossammohamed.github.io/cellgemma-dtp-benchmark/reproducibility.html">
 <meta name="description" content="Pre-registered in silico audit of CellGemma (google/cellgemma-e4b) across 108 A549 runs: paired HDACi OOD cliff (+6.21 vs +0.05), SMILES-only name-blinding on trimetazidine (+4.18, 0.563 Jaccard), and open JSONL checkpoints.">
 <meta name="author" content="Mohamed Hossam Zahran">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#1B2A4A">
+<meta name="citation_pdf_url" content="https://mohamedhossammohamed.github.io/cellgemma-dtp-benchmark/assets/Zahran_2026_CellGemma_DTP_Benchmark.pdf">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="CellGemma DTP Benchmark">
 <meta property="og:locale" content="en_US">
@@ -28,7 +31,7 @@
 <meta name="citation_doi" content="10.5281/zenodo.25075424">
 <meta name="citation_public_url" content="https://mohamedhossammohamed.github.io/cellgemma-dtp-benchmark/">
 <title>Reproducibility</title>
-<link rel="stylesheet" href="style.css"></head><body><nav><a href="index.html">Overview</a><a href="methodology.html">Methodology</a><a href="results.html">Full Data &amp; Audit</a><a href="reproducibility.html" class=on>Reproducibility</a></nav><main><h1>Reproducibility</h1>
+<link rel="stylesheet" href="style.css"></head><body><nav><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="22" height="22" style="vertical-align:middle;margin-right:8px;border-radius:5px;">CellGemma DTP</a><a href="index.html">Overview</a><a href="methodology.html">Methodology</a><a href="results.html">Full Data &amp; Audit</a><a href="reproducibility.html" class=on>Reproducibility</a><a href="assets/Zahran_2026_CellGemma_DTP_Benchmark.pdf" download class="pdf no-print">Download PDF</a></nav><main><h1>Reproducibility</h1>
 <h2>Compute ledger</h2><ul><li>NVIDIA L4, 17.07 GB peak VRAM (calibration run)</li><li>batch_size=4, MAX_NEW_TOKENS=2048, temperature=0.7, do_sample=True</li><li>Total compute: about 4.6 CU</li></ul>
 <h2>Data</h2><ul><li><a href="../data/CALIBRATE_V2_checkpoint.jsonl">data/CALIBRATE_V2_checkpoint.jsonl</a></li><li><a href="../data/STAGE1_checkpoint.jsonl">data/STAGE1_checkpoint.jsonl</a></li><li><a href="../data/STAGE2_checkpoint.jsonl">data/STAGE2_checkpoint.jsonl</a></li><li><a href="../data/hallmarks_2020.json">data/hallmarks_2020.json</a></li><li><a href="../data/merged_checkpoint.jsonl">data/merged_checkpoint.jsonl</a></li><li><a href="../data/panel_ood_metadata.csv">data/panel_ood_metadata.csv</a></li><li><a href="../data/stage1_summary.csv">data/stage1_summary.csv</a></li><li><a href="../data/stage2_summary.csv">data/stage2_summary.csv</a></li><li><a href="../data/trimetazidine_gene_audit.json">data/trimetazidine_gene_audit.json</a></li></ul><h2>Code</h2><ul><li><a href="../code/build_site.py">code/build_site.py</a></li><li><a href="../code/cell1_config.py">code/cell1_config.py</a></li><li><a href="../code/cell2_engine.py">code/cell2_engine.py</a></li><li><a href="../code/polish_artifacts.py">code/polish_artifacts.py</a></li><li><a href="../code/run_experiment.py">code/run_experiment.py</a></li></ul>
 <h2>Cite</h2><pre>@software{zahran2026cellgemma,

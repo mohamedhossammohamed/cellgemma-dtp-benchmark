@@ -2,6 +2,9 @@
 <link rel="canonical" href="https://mohamedhossammohamed.github.io/cellgemma-dtp-benchmark/methodology.html">
 <meta name="description" content="Pre-registered in silico audit of CellGemma (google/cellgemma-e4b) across 108 A549 runs: paired HDACi OOD cliff (+6.21 vs +0.05), SMILES-only name-blinding on trimetazidine (+4.18, 0.563 Jaccard), and open JSONL checkpoints.">
 <meta name="author" content="Mohamed Hossam Zahran">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#1B2A4A">
+<meta name="citation_pdf_url" content="https://mohamedhossammohamed.github.io/cellgemma-dtp-benchmark/assets/Zahran_2026_CellGemma_DTP_Benchmark.pdf">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="CellGemma DTP Benchmark">
 <meta property="og:locale" content="en_US">
@@ -28,7 +31,7 @@
 <meta name="citation_doi" content="10.5281/zenodo.25075424">
 <meta name="citation_public_url" content="https://mohamedhossammohamed.github.io/cellgemma-dtp-benchmark/">
 <title>Methodology</title>
-<link rel="stylesheet" href="style.css"></head><body><nav><a href="index.html">Overview</a><a href="methodology.html" class=on>Methodology</a><a href="results.html">Full Data &amp; Audit</a><a href="reproducibility.html">Reproducibility</a></nav><main><h1>Methodology</h1>
+<link rel="stylesheet" href="style.css"></head><body><nav><a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="22" height="22" style="vertical-align:middle;margin-right:8px;border-radius:5px;">CellGemma DTP</a><a href="index.html">Overview</a><a href="methodology.html" class=on>Methodology</a><a href="results.html">Full Data &amp; Audit</a><a href="reproducibility.html">Reproducibility</a><a href="assets/Zahran_2026_CellGemma_DTP_Benchmark.pdf" download class="pdf no-print">Download PDF</a></nav><main><h1>Methodology</h1>
 <h2>Pre-registered funnel</h2>
 <p><code>CALIBRATE</code> &rarr; 0-CU CPU audit &rarr; <code>CALIBRATE_V2</code> &rarr; <code>STAGE1</code> (56 runs) &rarr; Gate 1 &rarr; <code>STAGE2</code> (63 runs, 14 reused from Stage 1) + 3 <code>Compound_X</code> blindfold runs.</p>
 <ul><li>A549 control cells: <code>95_006_105-lib_1873</code>, <code>96_177_108-lib_1873</code>, <code>96_165_083-lib_1882</code>.</li>
